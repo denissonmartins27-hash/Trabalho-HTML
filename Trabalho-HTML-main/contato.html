@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato | Constrular</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <p>Constrular Materiais de Construção</p>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html" aria-current="page">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="conteudo">
+    <h1>Contato e orçamento</h1>
+
+    <div class="duas-colunas">
+    <section>
+      <h2>Peça seu orçamento</h2>
+      <p>Todos os campos são obrigatórios.</p>
+
+      <!-- Validação nativa do navegador (sem JavaScript).
+           Se tudo estiver válido, o envio leva para obrigado.html. -->
+      <form class="formulario" action="obrigado.html" method="get">
+
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" required
+                 minlength="3" maxlength="80" autocomplete="name"
+                 aria-describedby="nome-erro">
+          <span class="erro" id="nome-erro">Informe seu nome (mínimo de 3 letras).</span>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required
+                 maxlength="120" autocomplete="email"
+                 aria-describedby="email-dica email-erro">
+          <span class="dica" id="email-dica">Exemplo: nome@email.com</span>
+          <span class="erro" id="email-erro">Informe um e-mail válido, com @ e domínio.</span>
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Telefone com DDD</label>
+          <input type="tel" id="telefone" name="telefone" required
+                 inputmode="tel" autocomplete="tel"
+                 pattern="\(?\d{2}\)?\s?9?\d{4}-?\d{4}"
+                 title="Exemplo: (35) 99999-9999"
+                 aria-describedby="telefone-dica telefone-erro">
+          <span class="dica" id="telefone-dica">Exemplo: (35) 99999-9999</span>
+          <span class="erro" id="telefone-erro">Use o formato (35) 99999-9999, com DDD.</span>
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoria</label>
+          <select id="categoria" name="categoria" required
+                  aria-describedby="categoria-erro">
+            <option value="">Selecione</option>
+            <option>Tintas</option>
+            <option>Hidráulica</option>
+            <option>Elétrica</option>
+            <option>Ferramentas</option>
+          </select>
+          <span class="erro" id="categoria-erro">Escolha uma categoria.</span>
+        </div>
+
+        <div class="campo">
+          <fieldset aria-describedby="retorno-erro">
+            <legend>Como prefere receber o retorno?</legend>
+            <div class="opcao">
+              <input type="radio" id="retorno-email" name="retorno" value="email" required>
+              <label for="retorno-email">E-mail</label>
+            </div>
+            <div class="opcao">
+              <input type="radio" id="retorno-telefone" name="retorno" value="telefone">
+              <label for="retorno-telefone">Ligação telefônica</label>
+            </div>
+            <div class="opcao">
+              <input type="radio" id="retorno-whatsapp" name="retorno" value="whatsapp">
+              <label for="retorno-whatsapp">WhatsApp</label>
+            </div>
+            <span class="erro" id="retorno-erro">Escolha uma forma de retorno.</span>
+          </fieldset>
+        </div>
+
+        <div class="campo">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="4" required
+                    minlength="10" maxlength="500"
+                    aria-describedby="mensagem-dica mensagem-erro"></textarea>
+          <span class="dica" id="mensagem-dica">Entre 10 e 500 caracteres. Conte o que você precisa e as quantidades.</span>
+          <span class="erro" id="mensagem-erro">Escreva pelo menos 10 caracteres.</span>
+        </div>
+
+        <div class="campo">
+          <div class="opcao">
+            <input type="checkbox" id="aceite" name="aceite" value="sim" required
+                   aria-describedby="aceite-erro">
+            <label for="aceite">Concordo em ser contatado pela Constrular sobre este orçamento.</label>
+          </div>
+          <span class="erro" id="aceite-erro">Marque a caixa para enviar o pedido.</span>
+        </div>
+
+        <button class="botao" type="submit">Enviar pedido</button>
+      </form>
+    </section>
+
+    <aside class="destaque-aside">
+      <h2>Outros contatos</h2>
+      <p>Telefone: (35) 0000-0000</p>
+      <p>E-mail: contato@constrular.example</p>
+    </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Rua Exemplo, 123 – Centro – Pouso Alegre/MG</p>
+    <p>Telefone: (35) 0000-0000</p>
+    <p>&copy; 2026 Constrular (loja fictícia)</p>
+  </footer>
+</body>
+</html>
